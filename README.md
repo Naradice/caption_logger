@@ -34,7 +34,22 @@ python -m venv .venv
 2. ライブキャプションをオンにします(会議中の「その他」→「言語と音声」→「ライブキャプションをオンにする」)。
 3. **字幕が画面に表示されている状態で**取得を開始してください。字幕が出ていない間は「待機中」になり、字幕が表示されると自動で再開します。
 
-### 2. GUI で使う
+### 2. GUI で使う(exe)
+
+[Releases](https://github.com/Naradice/caption_logger/releases) から `caption-logger.exe` をダウンロードして実行します。Python のインストールは不要です。
+
+- 署名していない exe のため、Windows SmartScreen やセキュリティソフトが警告することがあります。
+- 同じ場所の `caption-logger.exe.sha256` と、`Get-FileHash caption-logger.exe -Algorithm SHA256` の結果を比べて、改変されていないことを確認できます。
+- 組織の PC で使う場合は、事前にセキュリティポリシーを確認してください。
+
+自分でビルドする場合:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-build.txt
+powershell -File scripts\build_exe.ps1
+```
+
+### 2'. GUI で使う(ソースから)
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\run_gui.py
